@@ -414,12 +414,30 @@ def financial_checks(slides: list[Tag]) -> None:
             lo, hi = parse_forecast(values[prefix + "ПРОГНОЗ"])
             check((lo, hi) == (leads_min, leads_max),
                   f"MATH-{loc} | Итоговый прогноз {lo}–{hi}, рассчитано {leads_min}–{leads_max}")
-            shown_deals = parse_number(re.search(r"\d+(?:[,.]\d+)?", values[prefix + "ДОГОВОРЫ"]).group())
             shown_payback = parse_number(re.search(r"\d+", values[prefix + "ОКУПАЕМОСТЬ"]).group())
-            check(abs(shown_deals - deals) <= 0.51, f"MATH-{loc} | Число договоров: {shown_deals:g}, ожидалось {deals:g}")
             check(shown_payback == payback, f"MATH-{loc} | Окупаемость с {payback}-го договора, не с {shown_payback:g}-го")
         except (KeyError, AttributeError, ValueError) as exc:
             check(False, f"MATH-{loc} | Итоговая воронка: {exc}")
+        # Отдельная проверка клиентского текста не зависит от остальных полей воронки.
+        deal_field = prefix + "ДОГОВОРЫ"
+        deal_text = values.get(deal_field, "")
+        expected_count = round(deals)
+        def deal_word(n: int) -> str:
+            if n % 10 == 1 and n % 100 != 11:
+                return "сделка"
+            if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+                return "сделки"
+            return "сделок"
+        expected_text = f"{expected_count} {deal_word(expected_count)}"
+        match = re.fullmatch(r"(?:≈ )?(0|[1-9][0-9]*) (сделка|сделки|сделок)", deal_text)
+        if not match or match.group(2) != deal_word(int(match.group(1))):
+            detail("BLOCK", "DEAL-COUNT-FORMAT", slide_no, deal_text, expected_text,
+                   "Число сделок должно быть целым с одним согласованным словом; допустим префикс ≈, без дополнительного текста",
+                   f"Указать только {expected_text!r}", path=deal_field)
+        else:
+            shown_deals = int(match.group(1))
+            check(shown_deals == expected_count,
+                  f"MATH-{loc} | Число договоров: {shown_deals}, ожидалось {expected_count}")
         # Любой вариант имеет те же блоки, строку итогов и защиту значимых чисел.
         table = slides[slide_no-1].select_one(".benefit-table")
         check(table is not None and len(table.select("tbody tr")) == 4, f"STRUCT-{loc} | Ожидаются два периода, итог и бюджет")
