@@ -41,6 +41,43 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(x.returncode,0,x.stdout+x.stderr)
         self.assertIn("ИТОГ: OK",x.stdout)
 
+    def test_deal_count_format_blocks_invalid_text_on_both_slides(self):
+        h,c=self.make()
+        original=h.read_text()
+        for index in (0,1):
+            for invalid in ("3,6 сделки по модели", "3.6 сделки", "≈ ≈ 5 сделок", "≈ 3,6 сделки", "~ 5 сделок", "≈ 5 сделок по модели", "5 сделок по модели", "5 договоров", "5 сделки", "5 сделок."):
+                with self.subTest(slide=index+6, invalid=invalid):
+                    cells=list(re.finditer(r'<div class="deal-count">([^<]+)</div>',original))
+                    match=cells[index]
+                    h.write_text(original[:match.start(1)]+invalid+original[match.end(1):])
+                    x=run(h,c)
+                    self.assertNotEqual(x.returncode,0,x.stdout)
+                    self.assertIn(f"DEAL-COUNT-FORMAT-S{index+6:02d}",x.stdout)
+
+    def test_approximate_deal_count_ok_on_both_slides(self):
+        h,c=self.make()
+        original=h.read_text()
+        updated,n=re.subn(r'(<div class="deal-count">)([^<]+)(</div>)',r'\1≈ \2\3',original)
+        self.assertEqual(n,2)
+        h.write_text(updated)
+        x=run(h,c)
+        self.assertEqual(x.returncode,0,x.stdout+x.stderr)
+        self.assertIn("ИТОГ: OK",x.stdout)
+
+    def test_deal_count_display_uses_exact_rounded_value(self):
+        h,c=self.make()
+        original=h.read_text()
+        cfg=json.loads(c.read_text())
+        for index,v in enumerate(reversed(cfg["variants"])):
+            expected=round(v["leads_calc"]*cfg["conversion"])
+            incorrect=expected+1
+            word="сделка" if incorrect%10==1 and incorrect%100!=11 else "сделки" if 2<=incorrect%10<=4 and not 12<=incorrect%100<=14 else "сделок"
+            match=list(re.finditer(r'<div class="deal-count">([^<]+)</div>',original))[index]
+            h.write_text(original[:match.start(1)]+f"{incorrect} {word}"+original[match.end(1):])
+            x=run(h,c)
+            self.assertNotEqual(x.returncode,0,x.stdout)
+            self.assertIn("Число договоров",x.stdout)
+
     def test_qualification_ok(self):
         h,c=self.make("qualification")
         x=run(h,c)
