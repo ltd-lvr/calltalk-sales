@@ -72,6 +72,8 @@ def generate(mode: str = "terms", boxes: int = 10, output: Path | None = None, o
         mfix=v["monthly_fixed_rub"];leadprice=v["lead_price_rub"]
         budget=months_*mfix+leads*leadprice
         deals=leads*.15
+        deal_count=round(deals)
+        deal_word="сделка" if deal_count%10==1 and deal_count%100!=11 else "сделки" if 2<=deal_count%10<=4 and not 12<=deal_count%100<=14 else "сделок"
         revenue=deals*cfg["avg_check_rub"]
         profit=revenue*.15-budget
         payback=math.ceil(budget/(cfg["avg_check_rub"]*.15))
@@ -92,7 +94,7 @@ def generate(mode: str = "terms", boxes: int = 10, output: Path | None = None, o
             prefix+"ВЫРУЧКА":rub(revenue)+" руб.",
             prefix+"ПРИБЫЛЬ":rub(profit)+" руб.",
             prefix+"ОКУПАЕМОСТЬ":f"С {payback}-го договора",
-            prefix+"ДОГОВОРЫ":f"≈ {round(deals)} договоров",
+            prefix+"ДОГОВОРЫ":f"{deal_count} {deal_word}",
             prefix+"БЮДЖЕТ":rub(budget)+" руб.",
             prefix+"ПЕРИОД_1":"Недели 1–2" if one_month else "Месяц 1",
             prefix+"ПЕРИОД_2":"Недели 3–4" if one_month else ("Месяц 2" if months_==2 else f"Месяцы 2–{months_}"),
