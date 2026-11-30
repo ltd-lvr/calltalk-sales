@@ -1,0 +1,5 @@
+{
+  "telegramToken": "YOUR_TELEGRAM_BOT_TOKEN",
+  "geminiApiKey": "YOUR_GEMINI_API_KEY",
+  "model": "gemini-3.5-flash-lite"
+}
