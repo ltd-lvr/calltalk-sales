@@ -1,0 +1,53 @@
+{
+  "client": "ТестКлиент",
+  "mode": "terms",
+  "boxes": 30,
+  "touches": 3,
+  "avg_check_rub": 600000,
+  "conversion": 0.15,
+  "margin": 0.15,
+  "first_contacts": 1800,
+  "monthly_contacts": 4500,
+  "variants": [
+    {
+      "months": 3,
+      "bonus_months": 0.75,
+      "monthly_fixed_rub": 48000,
+      "lead_price_rub": 2800,
+      "leads_calc": 164,
+      "guarantee_leads": 36,
+      "periods": [
+        {
+          "contacts": 1800,
+          "rate_low": 0.013333,
+          "rate_high": 0.016667
+        },
+        {
+          "contacts": 12375,
+          "rate_low": 0.011313,
+          "rate_high": 0.013334
+        }
+      ]
+    },
+    {
+      "months": 2,
+      "bonus_months": 0.5,
+      "monthly_fixed_rub": 56000,
+      "lead_price_rub": 2800,
+      "leads_calc": 101,
+      "guarantee_leads": 24,
+      "periods": [
+        {
+          "contacts": 1800,
+          "rate_low": 0.013333,
+          "rate_high": 0.016667
+        },
+        {
+          "contacts": 6750,
+          "rate_low": 0.011407,
+          "rate_high": 0.013334
+        }
+      ]
+    }
+  ]
+}
