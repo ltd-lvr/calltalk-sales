@@ -1,4 +1,4 @@
-"""Preview nine V4 slides. Optional PDF after approval. Python Playwright, Chromium and Poppler."""
+"""Preview nine V5 slides. Optional PDF after approval. Python Playwright, Chromium and Poppler."""
 import argparse, re, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright

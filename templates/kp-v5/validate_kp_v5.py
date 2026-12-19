@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Валидатор КП Call-Talk V4: BLOCK / WARN / OK.
+"""Валидатор КП Call-Talk V5: BLOCK / WARN / OK.
 
 Проверяет структурную идентичность утвержденному HTML, текстовые договоренности
 и арифметику. НЕ подтверждает источники рынка, реальные продажи или рендер PDF.
@@ -17,9 +17,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
-REFERENCE_NAME = "CALL-TALK_Эталон_КП_9_слайдов_v4.html"
-# SHA Git blob V4. При изменении эталона обновлять SHA и тесты вместе.
-REFERENCE_BLOB_SHA = "2ae1adc61c1b1eba991c5d38f9ad539a9255557e"
+REFERENCE_NAME = "CALL-TALK_Эталон_КП_9_слайдов_v5.html"
+# SHA Git blob V5. При изменении эталона обновлять SHA и тесты вместе.
+REFERENCE_BLOB_SHA = "74563353d0f72f0c387181d3fa7be736ac9c0a1d"
 
 FALLBACK_STRENGTHS_CARD_HTML = """<div class="card" style="padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;border:1.5px solid var(--primary-border);background:#FAF9FF;height:322px;">
 <div style="display:flex;flex-direction:column;flex:1;">
@@ -940,7 +940,7 @@ def validate() -> None:
           "Эталон HTML изменился без обновления валидатора. Нужна согласованная версия шаблона.")
     if args.template:
         check(blob_sha(source_path) == REFERENCE_BLOB_SHA,
-              "Шаблон не совпадает с эталоном V4")
+              "Шаблон не совпадает с эталоном V5")
         return
     html = source_path.read_text(encoding="utf-8")
     check(not FIELD.search(html), "В готовом КП остались незаполненные поля {{...}}")

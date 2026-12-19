@@ -1,5 +1,5 @@
-"""Заполняет эталон Call-Talk V4 (1 кейс). Считает экономику, сроки с бонусом, периоды и гарантию.
-После сборки обязательно запустить validate_kp_v4.py."""
+"""Заполняет эталон Call-Talk V5 (1 кейс). Считает экономику, сроки с бонусом, периоды и гарантию.
+После сборки обязательно запустить validate_kp_v5.py."""
 import argparse, hashlib, html, json, math, re
 from pathlib import Path
 
@@ -94,14 +94,14 @@ def render(source,cfg,fields):
         return html.escape(str(v),quote=False)
     return re.sub(r'\{\{([^{}]+)\}\}',fill,source)
 
-SHA='2ae1adc61c1b1eba991c5d38f9ad539a9255557e'  # обновлять вместе с эталоном и валидатором
+SHA='74563353d0f72f0c387181d3fa7be736ac9c0a1d'  # обновлять вместе с эталоном и валидатором
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('config',type=Path)
     p.add_argument('fields',type=Path)
     p.add_argument('output',type=Path,nargs='?')
-    p.add_argument('--reference',type=Path,default=Path(__file__).with_name('CALL-TALK_Эталон_КП_9_слайдов_v4.html'))
+    p.add_argument('--reference',type=Path,default=Path(__file__).with_name('CALL-TALK_Эталон_КП_9_слайдов_v5.html'))
     a=p.parse_args()
     raw=a.reference.read_bytes()
     require(hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==SHA,'Проверьте новую версию эталона')

@@ -1,6 +1,6 @@
-"""Тесты валидатора нашего эталона КП V4 (1 кейс). Все данные синтетические, не для клиентов.
+"""Тесты валидатора нашего эталона КП V5 (1 кейс). Все данные синтетические, не для клиентов.
 
-Запуск: python -m unittest -v test_validate_kp_v4_ct
+Запуск: python -m unittest -v test_validate_kp_v5
 """
 import copy
 import json
@@ -14,8 +14,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import assemble  # noqa: E402
 
-REFERENCE = HERE / "CALL-TALK_Эталон_КП_9_слайдов_v4.html"
-VALIDATOR = HERE / "validate_kp_v4.py"
+REFERENCE = HERE / "CALL-TALK_Эталон_КП_9_слайдов_v5.html"
+VALIDATOR = HERE / "validate_kp_v5.py"
 
 CONFIG = {
     "client": "ТестКлиент", "mode": "terms", "boxes": 30, "touches": 3,

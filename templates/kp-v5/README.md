@@ -1,4 +1,4 @@
-# Call-Talk: наш эталон КП V4 (1 кейс)
+# Call-Talk: наш эталон КП V5 (1 кейс)
 
 Ответвление от `templates/kp-v4` (новый шаблон Ульяны, d076a53). Исходная папка `templates/kp-v4/` не тронута.
 
@@ -9,29 +9,29 @@
 - Слайд 4 (условия): баннер «Для запуска используем N почтовых ящиков.» + подпись, справа число ящиков и охват.
 - Поле `{{ВАРИАНТ_N_ГАРАНТИЯ_ЛИДОВ}}`: плашка «Не менее N лидов по договору» справа от тега тарифа. Гарантия живет отдельно от прогноза и экономики.
 - Текст эталона на слайде 3: «Работаем с производственными, ИТ, логистическими и сервисными B2B-компаниями.»
-- SHA эталона: `2ae1adc61c1b1eba991c5d38f9ad539a9255557e`. Валидатор и сборщик привязаны к нему.
+- SHA эталона: `74563353d0f72f0c387181d3fa7be736ac9c0a1d`. Валидатор и сборщик привязаны к нему.
 
 ## Файлы
 
 | Файл | Что делает |
 |---|---|
-| `CALL-TALK_Эталон_КП_9_слайдов_v4.html` | эталон |
+| `CALL-TALK_Эталон_КП_9_слайдов_v5.html` | эталон |
 | `assemble.py` | заполняет эталон из конфига и полей, считает экономику, сроки, периоды, гарантию |
-| `validate_kp_v4.py` | проверка BLOCK / WARN / OK |
+| `validate_kp_v5.py` | проверка BLOCK / WARN / OK |
 | `render.py` | PNG всех 9 слайдов и PDF (только после ок по HTML) |
 | `managers.json` | реестр менеджеров для слайда 9 |
 | `example/` | синтетический конфиг и поля, клиенту не отправлять |
-| `test_validate_kp_v4_ct.py` | 14 тестов на синтетике |
+| `test_validate_kp_v5.py` | 14 тестов на синтетике |
 
 ## Как собрать КП
 
 ```bash
 pip install beautifulsoup4 playwright && playwright install chromium
-cd templates/kp-v4-ct
+cd templates/kp-v5
 python assemble.py client_config.json client_fields.json out/КП.html
-python validate_kp_v4.py --ready out/КП.html --config client_config.json --client "Клиент" --report-json out/report.json
+python validate_kp_v5.py --ready out/КП.html --config client_config.json --client "Клиент" --report-json out/report.json
 # WARN, которые согласовали, вносим по ID в approvals.json и проверяем еще раз:
-python validate_kp_v4.py --ready out/КП.html --config client_config.json --client "Клиент" --approvals approvals.json
+python validate_kp_v5.py --ready out/КП.html --config client_config.json --client "Клиент" --approvals approvals.json
 python render.py out/КП.html out/png          # превью слайдов
 python render.py out/КП.html out/pdf --pdf    # PDF только после ок по HTML
 ```
@@ -85,5 +85,5 @@ python render.py out/КП.html out/pdf --pdf    # PDF только после о
 ## Тесты
 
 ```bash
-python -m unittest -v templates/kp-v4-ct/test_validate_kp_v4_ct.py
+python -m unittest -v templates/kp-v5/test_validate_kp_v5.py
 ```
